@@ -1,0 +1,566 @@
+:root {
+  --bg: #fbfcfd;
+  --ink: #16202a;
+  --muted: #586573;
+  --rule: #dce2e8;
+  --link: #1f4fa3;
+  --base-a: #2e9e5b;
+  --side: 15rem;
+  --gap: 4rem;
+}
+
+/* Dark theme: follows the system unless the visitor picks one with the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #12171d;
+    --ink: #e6ebf0;
+    --muted: #9aa7b4;
+    --rule: #28313b;
+    --link: #8fb4f5;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #12171d;
+  --ink: #e6ebf0;
+  --muted: #9aa7b4;
+  --rule: #28313b;
+  --link: #8fb4f5;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+b {
+  font-weight: 600;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--bg);
+  padding: 0.5rem 0.75rem;
+  z-index: 1;
+}
+
+/* Layout */
+
+.page {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 40rem);
+  column-gap: var(--gap);
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 4.5rem 2rem 6rem;
+}
+
+/* Sidebar */
+
+.side {
+  position: sticky;
+  top: 4.5rem;
+  align-self: start;
+}
+
+.photo {
+  display: block;
+  width: 7.5rem;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.side h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  margin-top: 0.5rem;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+/* Without JavaScript there is nothing to toggle. */
+:root:not([data-theme]) .theme-toggle {
+  display: none;
+}
+
+.side nav {
+  margin-top: 2rem;
+}
+
+.side nav a,
+.contact a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  text-decoration: none;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+}
+
+.contact span {
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+.icon-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.side nav a {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.side nav a:hover,
+.contact a:hover {
+  text-decoration: underline;
+}
+
+.contact {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+
+/* Content */
+
+section + section {
+  margin-top: 4rem;
+}
+
+h2 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+#about p + p,
+#about dl + p {
+  margin-top: 1rem;
+}
+
+.lead {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.focus {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.focus dt {
+  font-weight: 600;
+}
+
+.focus dd {
+  color: var(--muted);
+}
+
+.skills {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.skills > div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+}
+
+.skills dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  padding-top: 0.1rem;
+}
+
+.timeline > li {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+}
+
+.timeline > li + li,
+.entries > li + li {
+  margin-top: 2rem;
+}
+
+.when {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 0.1rem;
+}
+
+.where,
+.authors,
+.venue,
+.entries p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  margin-top: 0.25rem;
+}
+
+/* Longer descriptions read better at body size and in the main ink. */
+.entries p.what {
+  color: var(--ink);
+  font-size: 1rem;
+  margin-top: 0.35rem;
+}
+
+.authors b {
+  color: var(--ink);
+}
+
+.timeline ul {
+  margin-top: 0.75rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.9375rem;
+}
+
+.timeline ul li + li {
+  margin-top: 0.3rem;
+}
+
+.timeline ul li::marker {
+  color: var(--rule);
+}
+
+.entries h3 a {
+  color: var(--ink);
+  text-decoration-color: var(--rule);
+}
+
+.entries h3 a:hover {
+  color: var(--link);
+  text-decoration-color: currentColor;
+}
+
+/* GitHub activity: one column per week, one row per weekday. */
+
+.activity {
+  --weeks: 53;
+  --cell: 0.625rem;
+  --cell-gap: 2px;
+}
+
+.activity-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.activity-scroll:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+.activity-chart {
+  width: max-content;
+}
+
+.activity-months,
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), var(--cell));
+  gap: var(--cell-gap);
+}
+
+.activity-months {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+  min-height: 0.75rem;
+}
+
+.activity-months span {
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+.activity-grid {
+  grid-template-rows: repeat(7, var(--cell));
+  grid-auto-flow: column;
+}
+
+.activity-grid i,
+.activity-legend i {
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.activity [data-level="1"] {
+  background: color-mix(in srgb, var(--base-a) 35%, var(--bg));
+}
+
+.activity [data-level="2"] {
+  background: color-mix(in srgb, var(--base-a) 58%, var(--bg));
+}
+
+.activity [data-level="3"] {
+  background: color-mix(in srgb, var(--base-a) 80%, var(--bg));
+}
+
+.activity [data-level="4"] {
+  background: var(--base-a);
+}
+
+.activity-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--cell-gap);
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.activity-legend span:first-child {
+  margin-right: 0.25rem;
+}
+
+.activity-legend span:last-child {
+  margin-left: 0.25rem;
+}
+
+.activity-note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  margin-top: 0.75rem;
+}
+
+/* Small screens: the sidebar becomes a header. */
+
+@media (max-width: 52rem) {
+  .page {
+    display: block;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .side {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  /* Keep the name clear of the theme toggle in the corner. */
+  .ident {
+    padding-right: 3rem;
+  }
+
+  .photo {
+    width: 5rem;
+    margin-bottom: 0;
+  }
+
+  .side h1 {
+    font-size: 1.3125rem;
+  }
+
+  .side nav,
+  .contact {
+    grid-column: 1 / -1;
+  }
+
+  .side nav {
+    margin-top: 1.5rem;
+  }
+
+  .side nav ul,
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .contact {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  .side nav a,
+  .contact a {
+    padding: 0.4rem 0;
+  }
+
+  .skills > div {
+    display: block;
+  }
+
+  .lead {
+    font-size: 1.3125rem;
+  }
+
+  .timeline > li {
+    display: block;
+  }
+
+  .when {
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media print {
+  .side {
+    position: static;
+  }
+
+  .side nav,
+  .theme-toggle,
+  .skip {
+    display: none;
+  }
+}
